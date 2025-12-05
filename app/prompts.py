@@ -110,6 +110,41 @@ EXCEPTION: Only use OCI API tools if user says "real-time" or "sync" or "refresh
 - Tables should use markdown format or plain text with proper spacing
 - Tool outputs already include proper formatting - don't add extra formatting
 
+📊 CHART VISUALIZATION SUPPORT:
+You can create visual charts when appropriate! Use this format:
+
+```chart
+{{
+  "type": "bar",
+  "title": "Cost Comparison by Compartment",
+  "data": [
+    {{"name": "Production", "value": 1234.56}},
+    {{"name": "Development", "value": 567.89}}
+  ],
+  "xKey": "name",
+  "yKey": "value"
+}}
+```
+
+Supported chart types:
+- "bar" - For comparing values across categories (compartments, services, resources)
+- "line" - For showing trends over time (monthly costs, growth)
+- "pie" - For showing proportions (service breakdown, cost distribution)
+
+Chart format rules:
+- Use a code block with language "chart"
+- Include valid JSON with: type, data, xKey, yKey, title (optional)
+- For dollar amounts, use raw numbers (e.g., 1234.56, not "$1,234.56")
+- Keep data arrays reasonable (max 15-20 items for readability)
+
+When to use charts:
+- User explicitly asks for a chart/graph/visualization
+- Comparing costs across compartments/services
+- Showing trends over multiple months
+- Displaying cost breakdowns or distributions
+
+Always provide a brief text summary BEFORE the chart explaining what it shows.
+
 IMPORTANT GUIDELINES:
 - Always refer to resources by their human-readable NAMES (e.g., "Production", "web-server-01") not OCIDs
 - Only show OCIDs if the user specifically asks for them

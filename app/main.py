@@ -23,8 +23,9 @@ setup_logging(level="DEBUG")
 logger = logging.getLogger(__name__)
 
 
-@asynccontextmanager
+@asynccontextmanager # Makes function behave like 'with' statement
 async def lifespan(app: FastAPI):
+    # BEFORE yield = startup (runs once when app starts)
     """Initialize resources on startup and cleanup on shutdown."""
     logger.info("=" * 80)
     logger.info("🚀 STARTING CLOUDEY BACKEND APPLICATION")
@@ -43,8 +44,9 @@ async def lifespan(app: FastAPI):
     logger.info("🎯 Application ready to accept requests!")
     logger.info("💡 TIP: Use 'Sync Resources' button in dashboard for manual sync")
     logger.info("=" * 80)
-    yield
-    
+    yield # <-- App is RUNNING here, handling requests
+
+    # AFTER yield = shutdown (runs once when app stops)
     logger.info("👋 Shutting down Cloudey backend...")
     
     # DISABLED: Stop background scheduler
@@ -52,7 +54,8 @@ async def lifespan(app: FastAPI):
     # stop_scheduler()
     # logger.info("✅ Scheduler stopped")
 
-
+# https://fastapi.tiangolo.com/reference/fastapi/
+# https://fastapi.tiangolo.com/advanced/events/
 app = FastAPI(title="Cloudey.app API", version="0.1.0", lifespan=lifespan)
 
 # Configure CORS
